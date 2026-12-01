@@ -26,7 +26,7 @@ describe("App.jsx content matches scripts/content.mjs (audio generation)", () =>
     });
   });
 
-  it("PHRASES: same 14 phrases, in the same order", () => {
+  it("PHRASES: same phrases, in the same order", () => {
     expect(APP_PHRASES.length).toBe(GEN_PHRASES.length);
     APP_PHRASES.forEach(([phrase], i) => {
       expect(phrase).toBe(GEN_PHRASES[i]);

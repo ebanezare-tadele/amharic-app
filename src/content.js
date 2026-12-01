@@ -185,6 +185,12 @@ export const PHRASES = [
   ["አይገባኝም", "aygebañim", "I don't understand."],
   ["ስንት ነው", "sint new", "How much is it?"],
   ["ውሃ እፈልጋለሁ", "wuha efelgalehu", "I want water."],
+  // Feminine forms, added after the originals so existing recordings
+  // (filed by position) stay attached to the right phrase.
+  ["እባክሽ", "ebakish", "Please — to a woman."],
+  ["ደህና ሁኚ", "dehna huñi", "Goodbye — to a woman."],
+  ["እንዴት ነህ", "endet neh", "How are you? — to a man."],
+  ["እንዴት ነሽ", "endet nesh", "How are you? — to a woman."],
 ];
 
 /* ============================================================

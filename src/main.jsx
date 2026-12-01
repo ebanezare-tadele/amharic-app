@@ -6,6 +6,19 @@ import './lib/windowStorage.js'
 // listener is registered as early as possible — see the comment atop
 // the module for why that matters.
 import './lib/installPrompt.js'
+// Fonts ship inside the app instead of loading from Google at runtime:
+// the fidel renders correctly offline from the very first launch, nothing
+// is fetched from a third party, and an App Store build won't depend on
+// a network font. Only the subsets the app actually uses are bundled.
+import '@fontsource/noto-serif-ethiopic/ethiopic-400.css'
+import '@fontsource/noto-serif-ethiopic/ethiopic-500.css'
+import '@fontsource/noto-serif-ethiopic/ethiopic-700.css'
+import '@fontsource/ibm-plex-sans/latin-400.css'
+import '@fontsource/ibm-plex-sans/latin-500.css'
+import '@fontsource/ibm-plex-sans/latin-600.css'
+import '@fontsource/ibm-plex-sans/latin-700.css'
+import '@fontsource/instrument-serif/latin-400.css'
+import '@fontsource/instrument-serif/latin-400-italic.css'
 import './index.css'
 import App from './App.jsx'
 

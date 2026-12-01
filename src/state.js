@@ -21,6 +21,28 @@ export function pick(arr, n) {
   return shuffle(arr).slice(0, n);
 }
 
+// A card is "due" once it has been graded at least once and its interval
+// has run out. Level 0 counts: a letter you just missed drops to level 0
+// with a zero-day interval, so it is due again right away. (An earlier
+// version required lvl > 0, which made the letters you were worst at
+// vanish from review entirely.)
+export function isDue(card, now) {
+  return !!card && (card.seen || 0) > 0 && card.due <= now;
+}
+
+// Orders pool items for review: everything due first (weakest level
+// first, then longest overdue), then the rest of the pool by level so
+// that when nothing is due, review still leans on the shakiest letters.
+// Ties are shuffled so the same letters don't always lead.
+export function reviewOrder(pool, cards, now) {
+  const scored = shuffle(pool).map((p) => {
+    const c = cards[key(p.fam, p.order)];
+    return { p, due: isDue(c, now), lvl: c ? c.lvl : 0, at: c ? c.due : now };
+  });
+  scored.sort((a, b) => (b.due - a.due) || (a.lvl - b.lvl) || (a.at - b.at));
+  return scored.map((s) => s.p);
+}
+
 export function allWords() {
   return WORDS.concat(typeof EXTRA_WORDS !== "undefined" ? EXTRA_WORDS : []);
 }

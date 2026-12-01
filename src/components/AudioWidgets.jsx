@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { FAMS } from "../content.js";
 import { officialAudioUrl } from "../audio.js";
-import { getClip, putClip, deleteClip } from "../lib/clipStorage.js";
+import { getClip, putClip, deleteClip, ClipBudgetError } from "../lib/clipStorage.js";
 import { unlockAudio, playUrl, stopAudio } from "../lib/player.js";
 
 /* ============================================================
@@ -98,13 +98,15 @@ export function Voice({ fam, order, have, onSaved }) {
       onSaved(idx);
       setErr(null);
     } catch (e) {
-      setErr("Couldn't save that clip.");
+      setErr(e instanceof ClipBudgetError ? e.message : "Couldn't save that clip.");
     }
     setSt("idle");
   };
 
   const save = (url) => {
-    if (url.length > 700000) {
+    // ~250KB of audio: several seconds even for an uploaded file. A one-
+    // second clip recorded here comes in around 10KB.
+    if (url.length > 350000) {
       setSt("idle");
       return setErr("That clip is too long. Aim for about a second.");
     }
@@ -117,8 +119,16 @@ export function Voice({ fam, order, have, onSaved }) {
       return setErr("Mic isn't reachable here. Use the upload button instead.");
     }
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const r = new MediaRecorder(stream);
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1 } });
+      // Speech at 24kbps mono is plenty for a pronunciation clip and about a
+      // fifth the size of the browser default (often 128kbps), so a whole
+      // set of recordings fits comfortably beside lesson progress.
+      let r;
+      try {
+        r = new MediaRecorder(stream, { audioBitsPerSecond: 24000 });
+      } catch {
+        r = new MediaRecorder(stream);
+      }
       const chunks = [];
       r.ondataavailable = (e) => chunks.push(e.data);
       r.onstop = () => {

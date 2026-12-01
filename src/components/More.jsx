@@ -37,7 +37,7 @@ function numeralNote(value) {
    ============================================================ */
 
 // The two history/trivia sections and the two long practice lists
-// (34 anchor words, 14 phrases, each with its own record/upload row),
+// (34 anchor words, 18 phrases, each with its own record/upload row),
 // plus the everyday topic lists (src/vocab.js),
 // account for most of this tab's scroll length -- collapsed by default
 // so the tab opens short, with numerals/punctuation/sync/compare/reset

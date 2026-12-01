@@ -13,14 +13,15 @@ export const test = base.extend({
     page.on("console", (msg) => {
       // "Failed to load resource" is Chrome's own generic network-failure
       // log for any sub-resource (a blocked/slow CDN, a flaky connection),
-      // not a signal about app code -- the CSS's Google Fonts @import is a
-      // real example that can 404/reset in a locked-down sandbox network
-      // while working fine in normal CI. Everything else still fails the
+      // not a signal about app code (e.g. an audio clip blocked in a
+      // locked-down sandbox network). Everything else still fails the
       // test, including a real JS error merely logged via console.error.
       if (msg.type() === "error" && !/Failed to load resource/.test(msg.text())) {
         errors.push(`console.error: ${msg.text()}`);
       }
     });
+    // Playwright fixture callback, not a React hook.
+    // oxlint-disable-next-line react-hooks/rules-of-hooks
     await use(page);
     expect(errors, `Unexpected console/page errors:\n${errors.join("\n")}`).toEqual([]);
   },

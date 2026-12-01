@@ -1,6 +1,6 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import { FAMS, ORDERS, CHAR_MAP, MARKS, ANCHORS, ARTIC } from "../content.js";
-import { key, pick, shuffle } from "../state.js";
+import { key, pick, shuffle, reviewOrder } from "../state.js";
 import { WORD_FAM } from "../audio.js";
 import { HearButton, Voice, Chant } from "./AudioWidgets.jsx";
 
@@ -206,16 +206,20 @@ const KINDS = {
 
 const kindsFor = (lessonKind) => KINDS[lessonKind] || KINDS.unit;
 
+// `reviews` arrives already ordered by reviewOrder() -- due and weakest
+// letters first -- so this takes from the front instead of picking at
+// random. Random picks meant a "review" could skip every letter that was
+// actually fading.
 function buildSession(targets, pool, reviews, kinds) {
   const q = [];
   targets.forEach((t) => {
     q.push(makeQ(t, pool, kinds));
     q.push(makeQ(t, pool, kinds));
   });
-  pick(reviews, targets.length ? 4 : 18).forEach((r) =>
-    q.push(makeQ(r, pool, kindsFor("unit")))
-  );
-  return shuffle(q).slice(0, 18);
+  const nRev = targets.length ? 4 : 18;
+  const revQs = reviews.slice(0, nRev).map((r) => makeQ(r, pool, kindsFor("unit")));
+  // New-letter questions can be trimmed to fit 18; review questions can't.
+  return shuffle([...shuffle(q).slice(0, 18 - revQs.length), ...revQs]);
 }
 
 /* ============================================================
@@ -406,8 +410,10 @@ export function Lesson({ spec, state, pool, audio, onDone, onExit }) {
   const startDrills = useCallback(() => {
     const targets = [];
     fams.forEach((f) => orders.forEach((o) => targets.push({ fam: f, order: o })));
-    const reviews = pool.filter(
-      (p) => !targets.some((t) => t.fam === p.fam && t.order === p.order)
+    const reviews = reviewOrder(
+      pool.filter((p) => !targets.some((t) => t.fam === p.fam && t.order === p.order)),
+      state.cards,
+      Date.now()
     );
     const b = targets.length ? [...pool, ...targets] : pool;
     bank.current = b;
