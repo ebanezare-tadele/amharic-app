@@ -1,11 +1,11 @@
-import { useState, useEffect, useMemo, useRef } from "react";
+import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import "./App.css";
-import { getSavedSyncCode, gatherBundle, pushBundle } from "./lib/progressSync.js";
+import { getSavedSyncCode, syncNow, mergeProgress } from "./lib/progressSync.js";
 import { officialKeyFromFilename } from "./audio.js";
 import { applyTodayPatch, emptyToday, rollStreak } from "./lib/gamification.js";
 import { FAMS, UNITS, BASE_BATCHES, SWEEPS, ORDERS } from "./content.js";
-import { key, DAY, INTERVALS, loadState, saveState, flushSave, todayStamp, emptyState, setSaveFailureNotifier } from "./state.js";
-import { loadAudIndex } from "./lib/clipStorage.js";
+import { key, DAY, INTERVALS, isDue, loadState, saveState, flushSave, todayStamp, emptyState, setSaveFailureNotifier } from "./state.js";
+import { loadAudIndex, clearClipCache } from "./lib/clipStorage.js";
 import { Lesson } from "./components/Lesson.jsx";
 import { NumeralLesson } from "./components/Numerals.jsx";
 import { Chart } from "./components/Chart.jsx";
@@ -112,26 +112,49 @@ export default function AmharicFidel() {
     saveState({ ...state, track }, structural);
   }, [state, track]);
 
-  // Once a device is linked (SyncPanel, on the Chart tab), push whatever
-  // changed — progress or a new/removed recording — up automatically, so
-  // the other device sees it on its next open. No-op, silently, if this
-  // device was never linked or the request fails; sync is best-effort by
-  // design, not something a lesson should ever block on.
-  useEffect(() => {
-    if (!state) return;
+  // Once a device is linked (SyncPanel, on the More tab), keep it in step
+  // with the server: every sync pulls first, merges with what's here,
+  // then pushes only if the server was missing something (see syncNow in
+  // src/lib/progressSync.js). It runs shortly after any change, and again
+  // whenever the app comes back to the foreground, so progress made on
+  // another device shows up here too. Best-effort and silent: a lesson
+  // never waits on it, and being offline just means it tries next time.
+  const runSync = useCallback(() => {
     const code = getSavedSyncCode();
     if (!code) return;
-    const t = setTimeout(() => {
-      gatherBundle().then((bundle) => pushBundle(code, bundle)).catch(() => {});
-    }, 1500);
+    flushSave();
+    syncNow(code)
+      .then((res) => {
+        if (!res) return;
+        if (res.progress) {
+          setState((cur) => {
+            if (!cur) return cur;
+            // track is a per-device choice kept outside state; don't import it.
+            // eslint-disable-next-line no-unused-vars
+            const { track: _t, ...merged } = mergeProgress(cur, res.progress);
+            return merged;
+          });
+        }
+        if (res.audioChanged) {
+          clearClipCache();
+          setHaveAudio(new Set(res.audIndex));
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    if (!state) return;
+    const t = setTimeout(runSync, 1500);
     return () => clearTimeout(t);
-  }, [state, haveAudio]);
+  }, [state, haveAudio, runSync]);
 
   // phones background apps without warning; get it to disk before that happens
   useEffect(() => {
     const f = () => flushSave();
     const vis = () => {
       if (document.visibilityState === "hidden") flushSave();
+      else runSync();
     };
     window.addEventListener("pagehide", f);
     window.addEventListener("blur", f);
@@ -142,7 +165,7 @@ export default function AmharicFidel() {
       document.removeEventListener("visibilitychange", vis);
       f();
     };
-  }, []);
+  }, [runSync]);
 
   const pool = useMemo(() => {
     if (!state) return [];
@@ -165,10 +188,7 @@ export default function AmharicFidel() {
   const due = useMemo(() => {
     if (!state) return [];
     const now = Date.now();
-    return pool.filter((p) => {
-      const c = state.cards[key(p.fam, p.order)];
-      return c && c.lvl > 0 && c.due <= now;
-    });
+    return pool.filter((p) => isDue(state.cards[key(p.fam, p.order)], now));
   }, [state, pool]);
 
   if (!state) {
@@ -216,7 +236,9 @@ export default function AmharicFidel() {
   };
 
   const resetAll = () => {
-    const fresh = { ...emptyState(), startDate: Date.now(), lastDay: todayStamp(), streakDays: 1, today: emptyToday(todayStamp()) };
+    // resetAt tells sync this is a deliberate fresh start, so merging with
+    // another linked device doesn't bring the old progress back.
+    const fresh = { ...emptyState(), resetAt: Date.now(), startDate: Date.now(), lastDay: todayStamp(), streakDays: 1, today: emptyToday(todayStamp()) };
     lastSig.current = "";
     setState(fresh);
     saveState({ ...fresh, track }, true);

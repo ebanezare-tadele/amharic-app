@@ -7,10 +7,10 @@ import { RAW, ANCHORS, PHRASES, QUESTION_PHRASES, rowText, anchorText, phraseTex
 // Addis AI to say, and what the content verifier checks against.
 
 describe("content shape", () => {
-  it("has the expected counts: 34 rows, 34 anchors, 14 phrases", () => {
+  it("has the expected counts: 34 rows, 34 anchors, 18 phrases", () => {
     expect(RAW).toHaveLength(34);
     expect(ANCHORS).toHaveLength(34);
-    expect(PHRASES).toHaveLength(14);
+    expect(PHRASES).toHaveLength(18);
   });
 
   it("every row is exactly 7 syllables", () => {

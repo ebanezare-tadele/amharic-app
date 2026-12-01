@@ -35,9 +35,14 @@ yourself — lives in this device's own `localStorage` by default, via
 `window.storage.get/set/delete` API. Single-device, no account, nothing
 sent anywhere else, unless you turn on sync (below).
 
-Audio clips you record are capped at ~700KB client-side — fine for a
-one-second pronunciation clip, but keep that in mind if you ever want
-longer audio.
+Recordings and lesson progress share the browser's one small storage
+area (about 5MB, less in practice on iPhone). So recordings are made at
+24kbps mono (about 10KB for a one-second clip, roughly a fifth of the
+browser default), a single clip is capped at ~250KB, and all recordings
+together get a budget of about 1.8 million characters
+(`CLIP_BUDGET_CHARS` in `src/lib/clipStorage.js`). A clip that would go
+over the budget is refused with a message, so recordings can never fill
+the space progress needs to save.
 
 ## Syncing progress across devices (optional)
 
@@ -93,9 +98,23 @@ intentional, not an oversight — Supabase's anon key is designed to be
 public, with RLS doing the actual access control, so there's nothing
 to keep secret and no environment variable or build secret needed.
 
-This is best-effort, last-write-wins sync — fine for one person's
-progress across a couple of devices, not built for simultaneous editing
-on two devices at once.
+Every sync is **pull, merge, then push** (`syncNow()` in
+`src/lib/progressSync.js`), run shortly after any change and again each
+time the app comes back to the foreground. The merge keeps, per letter,
+whichever copy has been practiced more; takes the higher XP and best
+speed; combines finished lessons from both sides; and takes the streak
+from whichever device was used most recently. Recordings merge clip by
+clip, newest change wins, using per-clip change times in `aud:meta`, so
+a clip deleted on one device doesn't come back from the other. "Start
+over" stamps `resetAt`, and the most recent reset wins outright, so sync
+can't undo it.
+
+Earlier versions pulled only once, when a device was first linked, and
+then pushed on every open. Opening an older device therefore replaced
+newer progress on the server. That's what the merge fixes.
+
+Known limit: XP earned separately on two devices on the same day takes
+the higher of the two rather than the sum. Mastery is never lost.
 
 ### Comparing progress with someone else (optional, read-only)
 
@@ -162,7 +181,10 @@ Hidden entirely once the app is actually running standalone.
 
 ### Getting into an actual app store (future, not started)
 
-Two real paths, neither free of cost or effort:
+Two real paths, neither free of cost or effort. Done so far toward
+either: the fonts are bundled in the app (no runtime Google Fonts
+request), which both stores' review processes and offline first launch
+need.
 - **Android / Google Play**: the most accessible route — a Trusted Web
   Activity wraps this same PWA with very little extra code (tools like
   PWABuilder.com can generate most of it), for a one-time $25 Google Play
@@ -472,7 +494,13 @@ to.
 
 ## Structure
 
-- `src/App.jsx` — the entire app.
+- `src/App.jsx` — the root component: state, effects, tab layout.
+- `src/components/` — one file per screen (Home, Lesson, Chart, More,
+  Reader, Drills, Practice, Numerals, Sync, AudioWidgets).
+- `src/content.js` / `src/vocab.js` — the curriculum: letters, words,
+  phrases, sentences, topic vocabulary.
+- `src/state.js` — persistence plus spaced-repetition helpers
+  (`isDue`, `reviewOrder`).
 - `src/lib/windowStorage.js` — `window.storage` polyfill, routing
   everything to this device's own `localStorage`.
 - `src/lib/progressSync.js` — the optional cross-device sync client (see
@@ -485,10 +513,23 @@ to.
 - `scripts/gen-icons.mjs` + `scripts/icon-template.html` — icon generator.
 - `.github/workflows/deploy.yml` — builds and publishes to GitHub Pages
   on every push to this branch.
-- `.github/workflows/generate-audio.yml` — the manually-triggered
-  audio-generation workflow (see "Hearing pronunciation" above for how
-  to run it).
+- `.github/workflows/generate-edge-audio.yml` — generates and verifies
+  the built-in clips (see "Hearing pronunciation" above).
+  `generate-audio.yml` is the retired Addis AI version.
 - `vite.config.js` — `base` for the GitHub Pages subpath, PWA plugin
-  config (manifest contents, service worker caching strategy, including
-  runtime caching for the Google Fonts the app's own injected CSS loads
-  and for the official audio clips/manifest).
+  config (manifest contents, service worker caching strategy: the
+  bundled fonts are precached, the official audio clips/manifest are
+  cached at runtime).
+
+## Review (spaced repetition)
+
+Each letter you're quizzed on gets a level from 0 to 6 and a next-due
+date (`INTERVALS` in `src/state.js`: 0, 1, 2, 4, 9, 20, 45 days). A right
+answer moves it up a level, a miss moves it down one.
+
+The review session and the four review questions in every new lesson
+draw from `reviewOrder()`: everything due first, weakest level first,
+then longest overdue. A missed letter (level 0) is due again right
+away. Earlier versions picked review letters at random and ignored
+level 0, so the letters that most needed practice could go unreviewed
+indefinitely.

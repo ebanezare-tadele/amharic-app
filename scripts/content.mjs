@@ -54,10 +54,11 @@ export const PHRASES = [
   "ሰላም", "ጤና ይስጥልኝ", "እንደምን አደርክ", "እንደምን አደርሽ", "ደህና ነኝ",
   "ስምህ ማን ነው", "ስምሽ ማን ነው", "አመሰግናለሁ", "ይቅርታ", "እባክህ",
   "ደህና ሁን", "አይገባኝም", "ስንት ነው", "ውሃ እፈልጋለሁ",
+  "እባክሽ", "ደህና ሁኚ", "እንዴት ነህ", "እንዴት ነሽ",
 ];
 
 // indices into PHRASES: genuine questions get "?" not "።"
-export const QUESTION_PHRASES = new Set([2, 3, 5, 6, 12]);
+export const QUESTION_PHRASES = new Set([2, 3, 5, 6, 12, 16, 17]);
 
 // The exact text Addis AI was asked to generate for row family `famIdx`
 // — one natural recitation of the row (e.g. "ለ፣ ሉ፣ ሊ፣ ላ፣ ሌ፣ ል፣ ሎ።"), the

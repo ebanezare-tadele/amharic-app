@@ -530,7 +530,7 @@ export function Home({ state, dueCount, level, known, onStart, onReview, onSpeed
       {dueCount > 0 && (
         <button className="card" style={{ borderColor: "var(--rubric)" }} onClick={onReview}>
           <div className="card-head"><span className="card-fidel">ደግም</span></div>
-          <div className="card-title" style={{ fontSize: 19 }}>{dueCount} letters are fading</div>
+          <div className="card-title" style={{ fontSize: 19 }}>{dueCount} {dueCount === 1 ? "letter is" : "letters are"} fading</div>
           <div className="card-blurb">Review them now and they hold for weeks instead of days.</div>
         </button>
       )}

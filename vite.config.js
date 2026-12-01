@@ -55,26 +55,11 @@ export default defineConfig({
         skipWaiting: true,
         clientsClaim: true,
         // Precache the build output so the app opens and works offline
-        // after the first visit.
-        globPatterns: ['**/*.{js,css,html,svg,png,ico}'],
+        // after the first visit. woff2 covers the bundled fonts (see
+        // main.jsx); the .woff fallbacks fontsource also emits are only
+        // for very old browsers and aren't worth precaching.
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
         runtimeCaching: [
-          {
-            // Noto Serif Ethiopic / IBM Plex Sans / Instrument Serif, loaded
-            // at runtime by App.jsx's own injected <style>. Cache them so
-            // the fidel glyphs still render offline after first load.
-            urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
-            handler: 'StaleWhileRevalidate',
-            options: { cacheName: 'google-fonts-stylesheets' },
-          },
-          {
-            urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'google-fonts-webfonts',
-              expiration: { maxEntries: 30, maxAgeSeconds: 60 * 60 * 24 * 365 },
-              cacheableResponse: { statuses: [0, 200] },
-            },
-          },
           {
             // manifest.json (public/audio/official/) lists which clips a
             // generation run actually verified — small and worth
