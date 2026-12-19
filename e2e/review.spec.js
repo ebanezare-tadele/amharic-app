@@ -14,7 +14,7 @@ function seededState() {
   return {
     xp: 500, startDate: now - 40 * DAY, cards, unitsDone: [],
     basesDone: ["b1", "b2", "b3", "b4", "b5", "b6"], sweepsDone: [], numeralsDone: [],
-    streakDays: 3, streakFreezes: 0, lastDay: null, bestSpeed: 0, seenIntro: ["app-tour"], today: null,
+    streakDays: 3, streakFreezes: 0, lastDay: null, bestSpeed: 0, seenIntro: ["app-tour", "onboarding"], today: null,
   };
 }
 

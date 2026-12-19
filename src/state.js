@@ -65,6 +65,9 @@ export const emptyState = () => ({
   bestSpeed: 0,
   seenIntro: [],
   today: null,
+  // Set by onboarding: "me" or "child", and the daily reminder time (app only).
+  learner: null,
+  reminderTime: null,
 });
 
 export function loadState() {

@@ -6,7 +6,9 @@ import { VitePWA } from 'vite-plugin-pwa'
 // a subpath — https://<user>.github.io/amharic-app/ — so every asset URL
 // needs that prefix. If you later move this to a custom domain or a
 // user/org root site, change this back to '/'.
-const BASE = '/amharic-app/'
+// The website lives under /amharic-app/; the iPhone app (npm run build:app)
+// serves its files from the root.
+const BASE = process.env.CAPACITOR_BUILD ? '/' : '/amharic-app/'
 
 // https://vite.dev/config/
 export default defineConfig({

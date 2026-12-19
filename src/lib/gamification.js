@@ -72,6 +72,19 @@ export function applyTodayPatch(today, dayStamp, patch) {
 // the same day-rollover check that already updates streakDays.
 export const MAX_FREEZES = 2;
 
+// The streak counts days with a finished lesson, review or practice game,
+// not days the app was opened. checkStreak runs when the app opens: the
+// streak stands while the last practice day is today or yesterday. A
+// missed day spends a freeze if there is one (as if yesterday counted),
+// otherwise the streak shows 0 until the next practice. rollStreak below
+// then runs on each practice.
+export function checkStreak({ streakDays, streakFreezes, lastDay, yesterdayStamp, todayDay }) {
+  const days = streakDays || 0, freezes = streakFreezes || 0;
+  if (!lastDay || lastDay === todayDay || lastDay === yesterdayStamp) return { streakDays: days, streakFreezes: freezes, lastDay, freezeUsed: false };
+  if (freezes > 0 && days > 0) return { streakDays: days, streakFreezes: freezes - 1, lastDay: yesterdayStamp, freezeUsed: true };
+  return { streakDays: 0, streakFreezes: freezes, lastDay, freezeUsed: false };
+}
+
 export function rollStreak({ streakDays, streakFreezes, lastDay, yesterdayStamp, todayDay }) {
   if (lastDay === todayDay) {
     return { streakDays, streakFreezes, freezeUsed: false };
