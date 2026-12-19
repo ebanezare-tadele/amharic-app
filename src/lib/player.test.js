@@ -132,4 +132,23 @@ describe("shared audio player", () => {
       };
     }
   });
+
+  it("plays every clip slower than recorded, with its pitch kept", async () => {
+    expect(p.PLAYBACK_RATE).toBeLessThan(1);
+    const r = p.playUrl("a.mp3");
+    await started("blob:a.mp3");
+    const a = created[0];
+    expect(a.playbackRate).toBe(p.PLAYBACK_RATE);
+    expect(a.defaultPlaybackRate).toBe(p.PLAYBACK_RATE);
+    expect(a.preservesPitch).toBe(true);
+    a.onended();
+    expect(await r).toBe(true);
+    // the next clip keeps the same pace on the same element
+    const r2 = p.playUrl("b.mp3");
+    await started("blob:b.mp3");
+    expect(created).toHaveLength(1);
+    expect(a.playbackRate).toBe(p.PLAYBACK_RATE);
+    a.onended();
+    expect(await r2).toBe(true);
+  });
 });

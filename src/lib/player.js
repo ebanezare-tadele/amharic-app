@@ -32,6 +32,18 @@ async function resolveSrc(url) {
   }
 }
 
+// The built-in voice speaks fast for a learner, so every clip plays a little
+// slower, with its pitch kept (no deep, dragged voice). Recordings get the
+// same pace, which also helps when a relative records at a natural speed.
+export const PLAYBACK_RATE = 0.8;
+
+function setPace(a) {
+  a.defaultPlaybackRate = PLAYBACK_RATE;
+  a.playbackRate = PLAYBACK_RATE;
+  a.preservesPitch = true;
+  a.webkitPreservesPitch = true; // older iPhone Safari
+}
+
 let el = null;
 let unlocked = false;
 let settle = null; // resolves the in-flight playUrl() promise, if any
@@ -86,6 +98,8 @@ export async function playUrl(url) {
     a.onended = () => done(true);
     a.onerror = () => done(false);
     a.src = src;
+    // A new src resets the rate in some browsers, so set it after src.
+    setPace(a);
     const p = a.play();
     if (p) p.catch(() => done(false));
   });
