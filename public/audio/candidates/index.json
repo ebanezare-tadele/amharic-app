@@ -1,0 +1,1238 @@
+[
+ {
+  "key": "1.1",
+  "kind": "letter",
+  "text": "ሙ",
+  "rom": "mu",
+  "gloss": "ካዕብ, order 2",
+  "file": "letter-1-1",
+  "clips": {
+   "mekdes": "letter-1-1.mekdes.mp3",
+   "ameha": "letter-1-1.ameha.mp3"
+  }
+ },
+ {
+  "key": "1.6",
+  "kind": "letter",
+  "text": "ሞ",
+  "rom": "mo",
+  "gloss": "ሳብዕ, order 7",
+  "file": "letter-1-6",
+  "clips": {
+   "mekdes": "letter-1-6.mekdes.mp3",
+   "ameha": "letter-1-6.ameha.mp3"
+  }
+ },
+ {
+  "key": "8.1",
+  "kind": "letter",
+  "text": "ዉ",
+  "rom": "wu",
+  "gloss": "ካዕብ, order 2",
+  "file": "letter-8-1",
+  "clips": {
+   "mekdes": "letter-8-1.mekdes.mp3",
+   "ameha": "letter-8-1.ameha.mp3"
+  }
+ },
+ {
+  "key": "8.2",
+  "kind": "letter",
+  "text": "ዊ",
+  "rom": "wi",
+  "gloss": "ሣልስ, order 3",
+  "file": "letter-8-2",
+  "clips": {
+   "mekdes": "letter-8-2.mekdes.mp3",
+   "ameha": "letter-8-2.ameha.mp3"
+  }
+ },
+ {
+  "key": "8.4",
+  "kind": "letter",
+  "text": "ዌ",
+  "rom": "we",
+  "gloss": "ኃምስ, order 5",
+  "file": "letter-8-4",
+  "clips": {
+   "mekdes": "letter-8-4.mekdes.mp3",
+   "ameha": "letter-8-4.ameha.mp3"
+  }
+ },
+ {
+  "key": "8.5",
+  "kind": "letter",
+  "text": "ው",
+  "rom": "w",
+  "gloss": "ሳድስ, order 6",
+  "file": "letter-8-5",
+  "clips": {
+   "mekdes": "letter-8-5.mekdes.mp3",
+   "ameha": "letter-8-5.ameha.mp3"
+  }
+ },
+ {
+  "key": "8.6",
+  "kind": "letter",
+  "text": "ዎ",
+  "rom": "wo",
+  "gloss": "ሳብዕ, order 7",
+  "file": "letter-8-6",
+  "clips": {
+   "mekdes": "letter-8-6.mekdes.mp3",
+   "ameha": "letter-8-6.ameha.mp3"
+  }
+ },
+ {
+  "key": "9.2",
+  "kind": "letter",
+  "text": "ዪ",
+  "rom": "yi",
+  "gloss": "ሣልስ, order 3",
+  "file": "letter-9-2",
+  "clips": {
+   "mekdes": "letter-9-2.mekdes.mp3",
+   "ameha": "letter-9-2.ameha.mp3"
+  }
+ },
+ {
+  "key": "9.4",
+  "kind": "letter",
+  "text": "ዬ",
+  "rom": "ye",
+  "gloss": "ኃምስ, order 5",
+  "file": "letter-9-4",
+  "clips": {
+   "mekdes": "letter-9-4.mekdes.mp3",
+   "ameha": "letter-9-4.ameha.mp3"
+  }
+ },
+ {
+  "key": "9.5",
+  "kind": "letter",
+  "text": "ይ",
+  "rom": "y",
+  "gloss": "ሳድስ, order 6",
+  "file": "letter-9-5",
+  "clips": {
+   "mekdes": "letter-9-5.mekdes.mp3",
+   "ameha": "letter-9-5.ameha.mp3"
+  }
+ },
+ {
+  "key": "10.2",
+  "kind": "letter",
+  "text": "ዲ",
+  "rom": "di",
+  "gloss": "ሣልስ, order 3",
+  "file": "letter-10-2",
+  "clips": {
+   "mekdes": "letter-10-2.mekdes.mp3",
+   "ameha": "letter-10-2.ameha.mp3"
+  }
+ },
+ {
+  "key": "10.4",
+  "kind": "letter",
+  "text": "ዴ",
+  "rom": "de",
+  "gloss": "ኃምስ, order 5",
+  "file": "letter-10-4",
+  "clips": {
+   "mekdes": "letter-10-4.mekdes.mp3",
+   "ameha": "letter-10-4.ameha.mp3"
+  }
+ },
+ {
+  "key": "11.2",
+  "kind": "letter",
+  "text": "ጊ",
+  "rom": "gi",
+  "gloss": "ሣልስ, order 3",
+  "file": "letter-11-2",
+  "clips": {
+   "mekdes": "letter-11-2.mekdes.mp3",
+   "ameha": "letter-11-2.ameha.mp3"
+  }
+ },
+ {
+  "key": "12.1",
+  "kind": "letter",
+  "text": "ሁ",
+  "rom": "hu",
+  "gloss": "ካዕብ, order 2",
+  "file": "letter-12-1",
+  "clips": {
+   "mekdes": "letter-12-1.mekdes.mp3",
+   "ameha": "letter-12-1.ameha.mp3"
+  }
+ },
+ {
+  "key": "12.5",
+  "kind": "letter",
+  "text": "ህ",
+  "rom": "h",
+  "gloss": "ሳድስ, order 6",
+  "file": "letter-12-5",
+  "clips": {
+   "mekdes": "letter-12-5.mekdes.mp3",
+   "ameha": "letter-12-5.ameha.mp3"
+  }
+ },
+ {
+  "key": "13.1",
+  "kind": "letter",
+  "text": "ኡ",
+  "rom": "u",
+  "gloss": "ካዕብ, order 2",
+  "file": "letter-13-1",
+  "clips": {
+   "mekdes": "letter-13-1.mekdes.mp3",
+   "ameha": "letter-13-1.ameha.mp3"
+  }
+ },
+ {
+  "key": "14.0",
+  "kind": "letter",
+  "text": "ቀ",
+  "rom": "qä",
+  "gloss": "ግዕዝ, order 1",
+  "file": "letter-14-0",
+  "clips": {
+   "mekdes": "letter-14-0.mekdes.mp3",
+   "ameha": "letter-14-0.ameha.mp3"
+  }
+ },
+ {
+  "key": "14.1",
+  "kind": "letter",
+  "text": "ቁ",
+  "rom": "qu",
+  "gloss": "ካዕብ, order 2",
+  "file": "letter-14-1",
+  "clips": {
+   "mekdes": "letter-14-1.mekdes.mp3",
+   "ameha": "letter-14-1.ameha.mp3"
+  }
+ },
+ {
+  "key": "14.2",
+  "kind": "letter",
+  "text": "ቂ",
+  "rom": "qi",
+  "gloss": "ሣልስ, order 3",
+  "file": "letter-14-2",
+  "clips": {
+   "mekdes": "letter-14-2.mekdes.mp3",
+   "ameha": "letter-14-2.ameha.mp3"
+  }
+ },
+ {
+  "key": "14.3",
+  "kind": "letter",
+  "text": "ቃ",
+  "rom": "qa",
+  "gloss": "ራብዕ, order 4",
+  "file": "letter-14-3",
+  "clips": {
+   "mekdes": "letter-14-3.mekdes.mp3",
+   "ameha": "letter-14-3.ameha.mp3"
+  }
+ },
+ {
+  "key": "14.4",
+  "kind": "letter",
+  "text": "ቄ",
+  "rom": "qe",
+  "gloss": "ኃምስ, order 5",
+  "file": "letter-14-4",
+  "clips": {
+   "mekdes": "letter-14-4.mekdes.mp3",
+   "ameha": "letter-14-4.ameha.mp3"
+  }
+ },
+ {
+  "key": "14.5",
+  "kind": "letter",
+  "text": "ቅ",
+  "rom": "q",
+  "gloss": "ሳድስ, order 6",
+  "file": "letter-14-5",
+  "clips": {
+   "mekdes": "letter-14-5.mekdes.mp3",
+   "ameha": "letter-14-5.ameha.mp3"
+  }
+ },
+ {
+  "key": "14.6",
+  "kind": "letter",
+  "text": "ቆ",
+  "rom": "qo",
+  "gloss": "ሳብዕ, order 7",
+  "file": "letter-14-6",
+  "clips": {
+   "mekdes": "letter-14-6.mekdes.mp3",
+   "ameha": "letter-14-6.ameha.mp3"
+  }
+ },
+ {
+  "key": "15.0",
+  "kind": "letter",
+  "text": "ጠ",
+  "rom": "t'ä",
+  "gloss": "ግዕዝ, order 1",
+  "file": "letter-15-0",
+  "clips": {
+   "mekdes": "letter-15-0.mekdes.mp3",
+   "ameha": "letter-15-0.ameha.mp3"
+  }
+ },
+ {
+  "key": "15.1",
+  "kind": "letter",
+  "text": "ጡ",
+  "rom": "t'u",
+  "gloss": "ካዕብ, order 2",
+  "file": "letter-15-1",
+  "clips": {
+   "mekdes": "letter-15-1.mekdes.mp3",
+   "ameha": "letter-15-1.ameha.mp3"
+  }
+ },
+ {
+  "key": "15.2",
+  "kind": "letter",
+  "text": "ጢ",
+  "rom": "t'i",
+  "gloss": "ሣልስ, order 3",
+  "file": "letter-15-2",
+  "clips": {
+   "mekdes": "letter-15-2.mekdes.mp3",
+   "ameha": "letter-15-2.ameha.mp3"
+  }
+ },
+ {
+  "key": "15.3",
+  "kind": "letter",
+  "text": "ጣ",
+  "rom": "t'a",
+  "gloss": "ራብዕ, order 4",
+  "file": "letter-15-3",
+  "clips": {
+   "mekdes": "letter-15-3.mekdes.mp3",
+   "ameha": "letter-15-3.ameha.mp3"
+  }
+ },
+ {
+  "key": "15.4",
+  "kind": "letter",
+  "text": "ጤ",
+  "rom": "t'e",
+  "gloss": "ኃምስ, order 5",
+  "file": "letter-15-4",
+  "clips": {
+   "mekdes": "letter-15-4.mekdes.mp3",
+   "ameha": "letter-15-4.ameha.mp3"
+  }
+ },
+ {
+  "key": "15.5",
+  "kind": "letter",
+  "text": "ጥ",
+  "rom": "t'",
+  "gloss": "ሳድስ, order 6",
+  "file": "letter-15-5",
+  "clips": {
+   "mekdes": "letter-15-5.mekdes.mp3",
+   "ameha": "letter-15-5.ameha.mp3"
+  }
+ },
+ {
+  "key": "19.1",
+  "kind": "letter",
+  "text": "ኙ",
+  "rom": "nyu",
+  "gloss": "ካዕብ, order 2",
+  "file": "letter-19-1",
+  "clips": {
+   "mekdes": "letter-19-1.mekdes.mp3",
+   "ameha": "letter-19-1.ameha.mp3"
+  }
+ },
+ {
+  "key": "19.2",
+  "kind": "letter",
+  "text": "ኚ",
+  "rom": "nyi",
+  "gloss": "ሣልስ, order 3",
+  "file": "letter-19-2",
+  "clips": {
+   "mekdes": "letter-19-2.mekdes.mp3",
+   "ameha": "letter-19-2.ameha.mp3"
+  }
+ },
+ {
+  "key": "19.4",
+  "kind": "letter",
+  "text": "ኜ",
+  "rom": "nye",
+  "gloss": "ኃምስ, order 5",
+  "file": "letter-19-4",
+  "clips": {
+   "mekdes": "letter-19-4.mekdes.mp3",
+   "ameha": "letter-19-4.ameha.mp3"
+  }
+ },
+ {
+  "key": "19.5",
+  "kind": "letter",
+  "text": "ኝ",
+  "rom": "ny",
+  "gloss": "ሳድስ, order 6",
+  "file": "letter-19-5",
+  "clips": {
+   "mekdes": "letter-19-5.mekdes.mp3",
+   "ameha": "letter-19-5.ameha.mp3"
+  }
+ },
+ {
+  "key": "19.6",
+  "kind": "letter",
+  "text": "ኞ",
+  "rom": "nyo",
+  "gloss": "ሳብዕ, order 7",
+  "file": "letter-19-6",
+  "clips": {
+   "mekdes": "letter-19-6.mekdes.mp3",
+   "ameha": "letter-19-6.ameha.mp3"
+  }
+ },
+ {
+  "key": "21.0",
+  "kind": "letter",
+  "text": "ጨ",
+  "rom": "ch'ä",
+  "gloss": "ግዕዝ, order 1",
+  "file": "letter-21-0",
+  "clips": {
+   "mekdes": "letter-21-0.mekdes.mp3",
+   "ameha": "letter-21-0.ameha.mp3"
+  }
+ },
+ {
+  "key": "21.1",
+  "kind": "letter",
+  "text": "ጩ",
+  "rom": "ch'u",
+  "gloss": "ካዕብ, order 2",
+  "file": "letter-21-1",
+  "clips": {
+   "mekdes": "letter-21-1.mekdes.mp3",
+   "ameha": "letter-21-1.ameha.mp3"
+  }
+ },
+ {
+  "key": "21.2",
+  "kind": "letter",
+  "text": "ጪ",
+  "rom": "ch'i",
+  "gloss": "ሣልስ, order 3",
+  "file": "letter-21-2",
+  "clips": {
+   "mekdes": "letter-21-2.mekdes.mp3",
+   "ameha": "letter-21-2.ameha.mp3"
+  }
+ },
+ {
+  "key": "21.3",
+  "kind": "letter",
+  "text": "ጫ",
+  "rom": "ch'a",
+  "gloss": "ራብዕ, order 4",
+  "file": "letter-21-3",
+  "clips": {
+   "mekdes": "letter-21-3.mekdes.mp3",
+   "ameha": "letter-21-3.ameha.mp3"
+  }
+ },
+ {
+  "key": "21.4",
+  "kind": "letter",
+  "text": "ጬ",
+  "rom": "ch'e",
+  "gloss": "ኃምስ, order 5",
+  "file": "letter-21-4",
+  "clips": {
+   "mekdes": "letter-21-4.mekdes.mp3",
+   "ameha": "letter-21-4.ameha.mp3"
+  }
+ },
+ {
+  "key": "21.5",
+  "kind": "letter",
+  "text": "ጭ",
+  "rom": "ch'",
+  "gloss": "ሳድስ, order 6",
+  "file": "letter-21-5",
+  "clips": {
+   "mekdes": "letter-21-5.mekdes.mp3",
+   "ameha": "letter-21-5.ameha.mp3"
+  }
+ },
+ {
+  "key": "21.6",
+  "kind": "letter",
+  "text": "ጮ",
+  "rom": "ch'o",
+  "gloss": "ሳብዕ, order 7",
+  "file": "letter-21-6",
+  "clips": {
+   "mekdes": "letter-21-6.mekdes.mp3",
+   "ameha": "letter-21-6.ameha.mp3"
+  }
+ },
+ {
+  "key": "23.0",
+  "kind": "letter",
+  "text": "ፐ",
+  "rom": "pä",
+  "gloss": "ግዕዝ, order 1",
+  "file": "letter-23-0",
+  "clips": {
+   "mekdes": "letter-23-0.mekdes.mp3",
+   "ameha": "letter-23-0.ameha.mp3"
+  }
+ },
+ {
+  "key": "23.1",
+  "kind": "letter",
+  "text": "ፑ",
+  "rom": "pu",
+  "gloss": "ካዕብ, order 2",
+  "file": "letter-23-1",
+  "clips": {
+   "mekdes": "letter-23-1.mekdes.mp3",
+   "ameha": "letter-23-1.ameha.mp3"
+  }
+ },
+ {
+  "key": "23.3",
+  "kind": "letter",
+  "text": "ፓ",
+  "rom": "pa",
+  "gloss": "ራብዕ, order 4",
+  "file": "letter-23-3",
+  "clips": {
+   "mekdes": "letter-23-3.mekdes.mp3",
+   "ameha": "letter-23-3.ameha.mp3"
+  }
+ },
+ {
+  "key": "23.5",
+  "kind": "letter",
+  "text": "ፕ",
+  "rom": "p",
+  "gloss": "ሳድስ, order 6",
+  "file": "letter-23-5",
+  "clips": {
+   "mekdes": "letter-23-5.mekdes.mp3",
+   "ameha": "letter-23-5.ameha.mp3"
+  }
+ },
+ {
+  "key": "24.0",
+  "kind": "letter",
+  "text": "ጸ",
+  "rom": "ts'ä",
+  "gloss": "ግዕዝ, order 1",
+  "file": "letter-24-0",
+  "clips": {
+   "mekdes": "letter-24-0.mekdes.mp3",
+   "ameha": "letter-24-0.ameha.mp3"
+  }
+ },
+ {
+  "key": "24.1",
+  "kind": "letter",
+  "text": "ጹ",
+  "rom": "ts'u",
+  "gloss": "ካዕብ, order 2",
+  "file": "letter-24-1",
+  "clips": {
+   "mekdes": "letter-24-1.mekdes.mp3",
+   "ameha": "letter-24-1.ameha.mp3"
+  }
+ },
+ {
+  "key": "24.2",
+  "kind": "letter",
+  "text": "ጺ",
+  "rom": "ts'i",
+  "gloss": "ሣልስ, order 3",
+  "file": "letter-24-2",
+  "clips": {
+   "mekdes": "letter-24-2.mekdes.mp3",
+   "ameha": "letter-24-2.ameha.mp3"
+  }
+ },
+ {
+  "key": "24.3",
+  "kind": "letter",
+  "text": "ጻ",
+  "rom": "ts'a",
+  "gloss": "ራብዕ, order 4",
+  "file": "letter-24-3",
+  "clips": {
+   "mekdes": "letter-24-3.mekdes.mp3",
+   "ameha": "letter-24-3.ameha.mp3"
+  }
+ },
+ {
+  "key": "24.4",
+  "kind": "letter",
+  "text": "ጼ",
+  "rom": "ts'e",
+  "gloss": "ኃምስ, order 5",
+  "file": "letter-24-4",
+  "clips": {
+   "mekdes": "letter-24-4.mekdes.mp3",
+   "ameha": "letter-24-4.ameha.mp3"
+  }
+ },
+ {
+  "key": "24.5",
+  "kind": "letter",
+  "text": "ጽ",
+  "rom": "ts'",
+  "gloss": "ሳድስ, order 6",
+  "file": "letter-24-5",
+  "clips": {
+   "mekdes": "letter-24-5.mekdes.mp3",
+   "ameha": "letter-24-5.ameha.mp3"
+  }
+ },
+ {
+  "key": "24.6",
+  "kind": "letter",
+  "text": "ጾ",
+  "rom": "ts'o",
+  "gloss": "ሳብዕ, order 7",
+  "file": "letter-24-6",
+  "clips": {
+   "mekdes": "letter-24-6.mekdes.mp3",
+   "ameha": "letter-24-6.ameha.mp3"
+  }
+ },
+ {
+  "key": "25.0",
+  "kind": "letter",
+  "text": "ዠ",
+  "rom": "zhä",
+  "gloss": "ግዕዝ, order 1",
+  "file": "letter-25-0",
+  "clips": {
+   "mekdes": "letter-25-0.mekdes.mp3",
+   "ameha": "letter-25-0.ameha.mp3"
+  }
+ },
+ {
+  "key": "25.1",
+  "kind": "letter",
+  "text": "ዡ",
+  "rom": "zhu",
+  "gloss": "ካዕብ, order 2",
+  "file": "letter-25-1",
+  "clips": {
+   "mekdes": "letter-25-1.mekdes.mp3",
+   "ameha": "letter-25-1.ameha.mp3"
+  }
+ },
+ {
+  "key": "25.2",
+  "kind": "letter",
+  "text": "ዢ",
+  "rom": "zhi",
+  "gloss": "ሣልስ, order 3",
+  "file": "letter-25-2",
+  "clips": {
+   "mekdes": "letter-25-2.mekdes.mp3",
+   "ameha": "letter-25-2.ameha.mp3"
+  }
+ },
+ {
+  "key": "25.3",
+  "kind": "letter",
+  "text": "ዣ",
+  "rom": "zha",
+  "gloss": "ራብዕ, order 4",
+  "file": "letter-25-3",
+  "clips": {
+   "mekdes": "letter-25-3.mekdes.mp3",
+   "ameha": "letter-25-3.ameha.mp3"
+  }
+ },
+ {
+  "key": "25.4",
+  "kind": "letter",
+  "text": "ዤ",
+  "rom": "zhe",
+  "gloss": "ኃምስ, order 5",
+  "file": "letter-25-4",
+  "clips": {
+   "mekdes": "letter-25-4.mekdes.mp3",
+   "ameha": "letter-25-4.ameha.mp3"
+  }
+ },
+ {
+  "key": "25.5",
+  "kind": "letter",
+  "text": "ዥ",
+  "rom": "zh",
+  "gloss": "ሳድስ, order 6",
+  "file": "letter-25-5",
+  "clips": {
+   "mekdes": "letter-25-5.mekdes.mp3",
+   "ameha": "letter-25-5.ameha.mp3"
+  }
+ },
+ {
+  "key": "25.6",
+  "kind": "letter",
+  "text": "ዦ",
+  "rom": "zho",
+  "gloss": "ሳብዕ, order 7",
+  "file": "letter-25-6",
+  "clips": {
+   "mekdes": "letter-25-6.mekdes.mp3",
+   "ameha": "letter-25-6.ameha.mp3"
+  }
+ },
+ {
+  "key": "26.0",
+  "kind": "letter",
+  "text": "ኸ",
+  "rom": "khä",
+  "gloss": "ግዕዝ, order 1",
+  "file": "letter-26-0",
+  "clips": {
+   "mekdes": "letter-26-0.mekdes.mp3",
+   "ameha": "letter-26-0.ameha.mp3"
+  }
+ },
+ {
+  "key": "26.1",
+  "kind": "letter",
+  "text": "ኹ",
+  "rom": "khu",
+  "gloss": "ካዕብ, order 2",
+  "file": "letter-26-1",
+  "clips": {
+   "mekdes": "letter-26-1.mekdes.mp3",
+   "ameha": "letter-26-1.ameha.mp3"
+  }
+ },
+ {
+  "key": "26.2",
+  "kind": "letter",
+  "text": "ኺ",
+  "rom": "khi",
+  "gloss": "ሣልስ, order 3",
+  "file": "letter-26-2",
+  "clips": {
+   "mekdes": "letter-26-2.mekdes.mp3",
+   "ameha": "letter-26-2.ameha.mp3"
+  }
+ },
+ {
+  "key": "26.3",
+  "kind": "letter",
+  "text": "ኻ",
+  "rom": "kha",
+  "gloss": "ራብዕ, order 4",
+  "file": "letter-26-3",
+  "clips": {
+   "mekdes": "letter-26-3.mekdes.mp3",
+   "ameha": "letter-26-3.ameha.mp3"
+  }
+ },
+ {
+  "key": "26.4",
+  "kind": "letter",
+  "text": "ኼ",
+  "rom": "khe",
+  "gloss": "ኃምስ, order 5",
+  "file": "letter-26-4",
+  "clips": {
+   "mekdes": "letter-26-4.mekdes.mp3",
+   "ameha": "letter-26-4.ameha.mp3"
+  }
+ },
+ {
+  "key": "26.5",
+  "kind": "letter",
+  "text": "ኽ",
+  "rom": "kh",
+  "gloss": "ሳድስ, order 6",
+  "file": "letter-26-5",
+  "clips": {
+   "mekdes": "letter-26-5.mekdes.mp3",
+   "ameha": "letter-26-5.ameha.mp3"
+  }
+ },
+ {
+  "key": "26.6",
+  "kind": "letter",
+  "text": "ኾ",
+  "rom": "kho",
+  "gloss": "ሳብዕ, order 7",
+  "file": "letter-26-6",
+  "clips": {
+   "mekdes": "letter-26-6.mekdes.mp3",
+   "ameha": "letter-26-6.ameha.mp3"
+  }
+ },
+ {
+  "key": "27.0",
+  "kind": "letter",
+  "text": "ቨ",
+  "rom": "vä",
+  "gloss": "ግዕዝ, order 1",
+  "file": "letter-27-0",
+  "clips": {
+   "mekdes": "letter-27-0.mekdes.mp3",
+   "ameha": "letter-27-0.ameha.mp3"
+  }
+ },
+ {
+  "key": "27.1",
+  "kind": "letter",
+  "text": "ቩ",
+  "rom": "vu",
+  "gloss": "ካዕብ, order 2",
+  "file": "letter-27-1",
+  "clips": {
+   "mekdes": "letter-27-1.mekdes.mp3",
+   "ameha": "letter-27-1.ameha.mp3"
+  }
+ },
+ {
+  "key": "27.3",
+  "kind": "letter",
+  "text": "ቫ",
+  "rom": "va",
+  "gloss": "ራብዕ, order 4",
+  "file": "letter-27-3",
+  "clips": {
+   "mekdes": "letter-27-3.mekdes.mp3",
+   "ameha": "letter-27-3.ameha.mp3"
+  }
+ },
+ {
+  "key": "27.4",
+  "kind": "letter",
+  "text": "ቬ",
+  "rom": "ve",
+  "gloss": "ኃምስ, order 5",
+  "file": "letter-27-4",
+  "clips": {
+   "mekdes": "letter-27-4.mekdes.mp3",
+   "ameha": "letter-27-4.ameha.mp3"
+  }
+ },
+ {
+  "key": "27.5",
+  "kind": "letter",
+  "text": "ቭ",
+  "rom": "v",
+  "gloss": "ሳድስ, order 6",
+  "file": "letter-27-5",
+  "clips": {
+   "mekdes": "letter-27-5.mekdes.mp3",
+   "ameha": "letter-27-5.ameha.mp3"
+  }
+ },
+ {
+  "key": "27.6",
+  "kind": "letter",
+  "text": "ቮ",
+  "rom": "vo",
+  "gloss": "ሳብዕ, order 7",
+  "file": "letter-27-6",
+  "clips": {
+   "mekdes": "letter-27-6.mekdes.mp3",
+   "ameha": "letter-27-6.ameha.mp3"
+  }
+ },
+ {
+  "key": "28.0",
+  "kind": "letter",
+  "text": "ጰ",
+  "rom": "p'ä",
+  "gloss": "ግዕዝ, order 1",
+  "file": "letter-28-0",
+  "clips": {
+   "mekdes": "letter-28-0.mekdes.mp3",
+   "ameha": "letter-28-0.ameha.mp3"
+  }
+ },
+ {
+  "key": "28.1",
+  "kind": "letter",
+  "text": "ጱ",
+  "rom": "p'u",
+  "gloss": "ካዕብ, order 2",
+  "file": "letter-28-1",
+  "clips": {
+   "mekdes": "letter-28-1.mekdes.mp3",
+   "ameha": "letter-28-1.ameha.mp3"
+  }
+ },
+ {
+  "key": "28.2",
+  "kind": "letter",
+  "text": "ጲ",
+  "rom": "p'i",
+  "gloss": "ሣልስ, order 3",
+  "file": "letter-28-2",
+  "clips": {
+   "mekdes": "letter-28-2.mekdes.mp3",
+   "ameha": "letter-28-2.ameha.mp3"
+  }
+ },
+ {
+  "key": "28.3",
+  "kind": "letter",
+  "text": "ጳ",
+  "rom": "p'a",
+  "gloss": "ራብዕ, order 4",
+  "file": "letter-28-3",
+  "clips": {
+   "mekdes": "letter-28-3.mekdes.mp3",
+   "ameha": "letter-28-3.ameha.mp3"
+  }
+ },
+ {
+  "key": "28.4",
+  "kind": "letter",
+  "text": "ጴ",
+  "rom": "p'e",
+  "gloss": "ኃምስ, order 5",
+  "file": "letter-28-4",
+  "clips": {
+   "mekdes": "letter-28-4.mekdes.mp3",
+   "ameha": "letter-28-4.ameha.mp3"
+  }
+ },
+ {
+  "key": "28.5",
+  "kind": "letter",
+  "text": "ጵ",
+  "rom": "p'",
+  "gloss": "ሳድስ, order 6",
+  "file": "letter-28-5",
+  "clips": {
+   "mekdes": "letter-28-5.mekdes.mp3",
+   "ameha": "letter-28-5.ameha.mp3"
+  }
+ },
+ {
+  "key": "28.6",
+  "kind": "letter",
+  "text": "ጶ",
+  "rom": "p'o",
+  "gloss": "ሳብዕ, order 7",
+  "file": "letter-28-6",
+  "clips": {
+   "mekdes": "letter-28-6.mekdes.mp3",
+   "ameha": "letter-28-6.ameha.mp3"
+  }
+ },
+ {
+  "key": "29.1",
+  "kind": "letter",
+  "text": "ሑ",
+  "rom": "hu",
+  "gloss": "ካዕብ, order 2",
+  "file": "letter-29-1",
+  "clips": {
+   "mekdes": "letter-29-1.mekdes.mp3",
+   "ameha": "letter-29-1.ameha.mp3"
+  }
+ },
+ {
+  "key": "29.5",
+  "kind": "letter",
+  "text": "ሕ",
+  "rom": "h",
+  "gloss": "ሳድስ, order 6",
+  "file": "letter-29-5",
+  "clips": {
+   "mekdes": "letter-29-5.mekdes.mp3",
+   "ameha": "letter-29-5.ameha.mp3"
+  }
+ },
+ {
+  "key": "30.1",
+  "kind": "letter",
+  "text": "ኁ",
+  "rom": "hu",
+  "gloss": "ካዕብ, order 2",
+  "file": "letter-30-1",
+  "clips": {
+   "mekdes": "letter-30-1.mekdes.mp3",
+   "ameha": "letter-30-1.ameha.mp3"
+  }
+ },
+ {
+  "key": "30.5",
+  "kind": "letter",
+  "text": "ኅ",
+  "rom": "h",
+  "gloss": "ሳድስ, order 6",
+  "file": "letter-30-5",
+  "clips": {
+   "mekdes": "letter-30-5.mekdes.mp3",
+   "ameha": "letter-30-5.ameha.mp3"
+  }
+ },
+ {
+  "key": "32.1",
+  "kind": "letter",
+  "text": "ዑ",
+  "rom": "u",
+  "gloss": "ካዕብ, order 2",
+  "file": "letter-32-1",
+  "clips": {
+   "mekdes": "letter-32-1.mekdes.mp3",
+   "ameha": "letter-32-1.ameha.mp3"
+  }
+ },
+ {
+  "key": "33.0",
+  "kind": "letter",
+  "text": "ፀ",
+  "rom": "ts'ä",
+  "gloss": "ግዕዝ, order 1",
+  "file": "letter-33-0",
+  "clips": {
+   "mekdes": "letter-33-0.mekdes.mp3",
+   "ameha": "letter-33-0.ameha.mp3"
+  }
+ },
+ {
+  "key": "33.1",
+  "kind": "letter",
+  "text": "ፁ",
+  "rom": "ts'u",
+  "gloss": "ካዕብ, order 2",
+  "file": "letter-33-1",
+  "clips": {
+   "mekdes": "letter-33-1.mekdes.mp3",
+   "ameha": "letter-33-1.ameha.mp3"
+  }
+ },
+ {
+  "key": "33.2",
+  "kind": "letter",
+  "text": "ፂ",
+  "rom": "ts'i",
+  "gloss": "ሣልስ, order 3",
+  "file": "letter-33-2",
+  "clips": {
+   "mekdes": "letter-33-2.mekdes.mp3",
+   "ameha": "letter-33-2.ameha.mp3"
+  }
+ },
+ {
+  "key": "33.3",
+  "kind": "letter",
+  "text": "ፃ",
+  "rom": "ts'a",
+  "gloss": "ራብዕ, order 4",
+  "file": "letter-33-3",
+  "clips": {
+   "mekdes": "letter-33-3.mekdes.mp3",
+   "ameha": "letter-33-3.ameha.mp3"
+  }
+ },
+ {
+  "key": "33.4",
+  "kind": "letter",
+  "text": "ፄ",
+  "rom": "ts'e",
+  "gloss": "ኃምስ, order 5",
+  "file": "letter-33-4",
+  "clips": {
+   "mekdes": "letter-33-4.mekdes.mp3",
+   "ameha": "letter-33-4.ameha.mp3"
+  }
+ },
+ {
+  "key": "33.5",
+  "kind": "letter",
+  "text": "ፅ",
+  "rom": "ts'",
+  "gloss": "ሳድስ, order 6",
+  "file": "letter-33-5",
+  "clips": {
+   "mekdes": "letter-33-5.mekdes.mp3",
+   "ameha": "letter-33-5.ameha.mp3"
+  }
+ },
+ {
+  "key": "33.6",
+  "kind": "letter",
+  "text": "ፆ",
+  "rom": "ts'o",
+  "gloss": "ሳብዕ, order 7",
+  "file": "letter-33-6",
+  "clips": {
+   "mekdes": "letter-33-6.mekdes.mp3",
+   "ameha": "letter-33-6.ameha.mp3"
+  }
+ },
+ {
+  "key": "900.25",
+  "kind": "word",
+  "text": "ዥዋዥዌ",
+  "rom": "zhwazhwé",
+  "gloss": "swing",
+  "file": "anchor-25",
+  "clips": {
+   "mekdes": "anchor-25.mekdes.mp3",
+   "ameha": "anchor-25.ameha.mp3"
+  }
+ },
+ {
+  "key": "900.28",
+  "kind": "word",
+  "text": "ጳጳስ",
+  "rom": "papas",
+  "gloss": "bishop",
+  "file": "anchor-28",
+  "clips": {
+   "mekdes": "anchor-28.mekdes.mp3",
+   "ameha": "anchor-28.ameha.mp3"
+  }
+ },
+ {
+  "key": "905.4",
+  "kind": "word",
+  "text": "ቢጫ",
+  "rom": "bicha",
+  "gloss": "yellow",
+  "file": "vocab-colors-4",
+  "clips": {
+   "mekdes": "vocab-colors-4.mekdes.mp3",
+   "ameha": "vocab-colors-4.ameha.mp3"
+  }
+ },
+ {
+  "key": "905.8",
+  "kind": "word",
+  "text": "ቡናማ",
+  "rom": "bunama",
+  "gloss": "brown",
+  "file": "vocab-colors-8",
+  "clips": {
+   "mekdes": "vocab-colors-8.mekdes.mp3",
+   "ameha": "vocab-colors-8.ameha.mp3"
+  }
+ },
+ {
+  "key": "905.9",
+  "kind": "word",
+  "text": "ጥቁር",
+  "rom": "tiqur",
+  "gloss": "black",
+  "file": "vocab-colors-9",
+  "clips": {
+   "mekdes": "vocab-colors-9.mekdes.mp3",
+   "ameha": "vocab-colors-9.ameha.mp3"
+  }
+ },
+ {
+  "key": "905.11",
+  "kind": "word",
+  "text": "ግራጫ",
+  "rom": "gracha",
+  "gloss": "gray",
+  "file": "vocab-colors-11",
+  "clips": {
+   "mekdes": "vocab-colors-11.mekdes.mp3",
+   "ameha": "vocab-colors-11.ameha.mp3"
+  }
+ },
+ {
+  "key": "906.3",
+  "kind": "word",
+  "text": "ቀኝ",
+  "rom": "qeñ",
+  "gloss": "right",
+  "file": "vocab-directions-3",
+  "clips": {
+   "mekdes": "vocab-directions-3.mekdes.mp3",
+   "ameha": "vocab-directions-3.ameha.mp3"
+  }
+ },
+ {
+  "key": "906.7",
+  "kind": "word",
+  "text": "ውስጥ",
+  "rom": "wist",
+  "gloss": "inside",
+  "file": "vocab-directions-7",
+  "clips": {
+   "mekdes": "vocab-directions-7.mekdes.mp3",
+   "ameha": "vocab-directions-7.ameha.mp3"
+  }
+ },
+ {
+  "key": "906.8",
+  "kind": "word",
+  "text": "ውጭ",
+  "rom": "wich",
+  "gloss": "outside",
+  "file": "vocab-directions-8",
+  "clips": {
+   "mekdes": "vocab-directions-8.mekdes.mp3",
+   "ameha": "vocab-directions-8.ameha.mp3"
+  }
+ },
+ {
+  "key": "906.10",
+  "kind": "word",
+  "text": "ቅርብ",
+  "rom": "qirb",
+  "gloss": "near",
+  "file": "vocab-directions-10",
+  "clips": {
+   "mekdes": "vocab-directions-10.mekdes.mp3",
+   "ameha": "vocab-directions-10.ameha.mp3"
+  }
+ },
+ {
+  "key": "906.11",
+  "kind": "word",
+  "text": "ሩቅ",
+  "rom": "ruq",
+  "gloss": "far",
+  "file": "vocab-directions-11",
+  "clips": {
+   "mekdes": "vocab-directions-11.mekdes.mp3",
+   "ameha": "vocab-directions-11.ameha.mp3"
+  }
+ },
+ {
+  "key": "906.15",
+  "kind": "word",
+  "text": "ምዕራብ",
+  "rom": "mi'rab",
+  "gloss": "west",
+  "file": "vocab-directions-15",
+  "clips": {
+   "mekdes": "vocab-directions-15.mekdes.mp3",
+   "ameha": "vocab-directions-15.ameha.mp3"
+  }
+ }
+]
