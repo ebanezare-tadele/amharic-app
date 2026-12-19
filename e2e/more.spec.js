@@ -72,3 +72,20 @@ test("More tab: the four topic sections start collapsed and open to their words"
     await expect(header).toContainText("▸");
   }
 });
+
+test("More tab: Needs a voice lists only what has no built-in clip or recording", async ({ page }) => {
+  await page.goto("./");
+  await page.locator('button:has-text("Skip")').click().catch(() => {});
+  await page.locator(".tab", { hasText: "more" }).first().click();
+
+  const header = page.locator("button", { hasText: "Needs a voice" });
+  await expect(header).toContainText(/Needs a voice \(\d+\)/);
+  await expect(header).toContainText("▸");
+  await header.click();
+
+  const rows = page.getByTestId("needs-voice-row");
+  // ቀ never got a clip that passed verification; ለ has one.
+  await expect(rows.filter({ hasText: "ቀ" }).first()).toBeVisible();
+  await expect(rows.filter({ hasText: /^ለ/ })).toHaveCount(0);
+  await expect(rows.first().locator("text=record it")).toBeVisible();
+});

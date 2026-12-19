@@ -6,6 +6,8 @@ import { spellInFidel } from "../lib/transliterate.js";
 import { WordEntry } from "./Drills.jsx";
 import { SyncPanel, ComparePanel } from "./Sync.jsx";
 import { SectionHeader } from "./SectionHeader.jsx";
+import { NeedsVoice } from "./NeedsVoice.jsx";
+import { missingAudio } from "../lib/missingAudio.js";
 
 const ANCHOR_COUNT = FAMS.filter((f) => ANCHORS[f.id] && ANCHORS[f.id][0]).length;
 
@@ -50,8 +52,22 @@ export function More({ cards, audio, level, xp, streakDays, onReset }) {
   const [selNum, setSelNum] = useState(null);
   const [nameInput, setNameInput] = useState("");
   const spelled = nameInput.trim() ? spellInFidel(nameInput) : [];
+  const gaps = audio ? missingAudio(audio) : { letters: [], words: [] };
+  const gapCount = gaps.letters.length + gaps.words.length;
   return (
     <div className="wrap" style={{ paddingTop: 18, paddingBottom: 30 }}>
+      {audio && (
+        <>
+          <SectionHeader
+            open={open.voice}
+            onToggle={() => toggle("voice")}
+            title={gapCount ? `Needs a voice (${gapCount})` : "Needs a voice (all done)"}
+            dataTour="needs-voice"
+          />
+          {open.voice && <NeedsVoice audio={audio} />}
+          <div className="rule" />
+        </>
+      )}
       <div className="eyebrow" style={{ marginBottom: 8 }}>Ge'ez numerals</div>
       <p className="note" style={{ marginBottom: 10, fontSize: 11.5 }}>
         Still used on clock faces, church calendars, and chapter headings. Everyday writing uses 1 2 3.
