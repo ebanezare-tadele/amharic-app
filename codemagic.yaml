@@ -1,0 +1,45 @@
+# Builds the iPhone app in the cloud (no Mac needed) and sends it to
+# TestFlight. Runs only when started by hand in Codemagic, so a merge to
+# the website never spends build minutes by itself.
+#
+# One-time setup, after the Apple Developer account is approved:
+# 1. In App Store Connect, create the app with bundle ID
+#    com.ebanezaretadele.fidel (Apple won't allow changing it later).
+# 2. In App Store Connect > Users and Access > Integrations, create an
+#    App Store Connect API key (App Manager role).
+# 3. In Codemagic > Teams > Integrations, add that key and name it
+#    fidel-asc. Codemagic then makes the signing certificate and
+#    profile itself.
+workflows:
+  ios-testflight:
+    name: iOS to TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: fidel-asc
+    environment:
+      node: 20
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.ebanezaretadele.fidel
+      vars:
+        XCODE_PROJECT: ios/App/App.xcodeproj
+        XCODE_SCHEME: App
+    scripts:
+      - name: Build the web app
+        script: npm ci && CAPACITOR_BUILD=1 npm run build
+      - name: Copy it into the iPhone project
+        script: npx cap sync ios
+      - name: Signing
+        script: xcode-project use-profiles
+      - name: Build number
+        script: cd ios/App && agvtool new-version -all $BUILD_NUMBER
+      - name: Build the app
+        script: xcode-project build-ipa --project "$XCODE_PROJECT" --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

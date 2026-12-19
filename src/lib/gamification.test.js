@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { questsForDay, emptyToday, applyTodayPatch, rollStreak, MAX_FREEZES, QUEST_POOL } from "./gamification.js";
+import { questsForDay, emptyToday, applyTodayPatch, rollStreak, checkStreak, MAX_FREEZES, QUEST_POOL } from "./gamification.js";
 
 describe("questsForDay", () => {
   it("is deterministic for the same day stamp", () => {
@@ -104,5 +104,30 @@ describe("rollStreak", () => {
   it("resets to 1 on a first-ever visit (lastDay null)", () => {
     const r = rollStreak({ streakDays: 0, streakFreezes: 0, lastDay: null, yesterdayStamp: "2026-8-29", todayDay: "2026-8-30" });
     expect(r.streakDays).toBe(1);
+  });
+});
+
+describe("checkStreak (opening the app is not a streak day)", () => {
+  const base = { yesterdayStamp: "2026-11-18", todayDay: "2026-11-19" };
+  it("keeps the streak when the last practice was today or yesterday", () => {
+    expect(checkStreak({ ...base, streakDays: 5, streakFreezes: 0, lastDay: "2026-11-19" }).streakDays).toBe(5);
+    expect(checkStreak({ ...base, streakDays: 5, streakFreezes: 0, lastDay: "2026-11-18" }).streakDays).toBe(5);
+  });
+  it("does not add a day just for opening", () => {
+    const r = checkStreak({ ...base, streakDays: 5, streakFreezes: 0, lastDay: "2026-11-18" });
+    expect(r.lastDay).toBe("2026-11-18");
+  });
+  it("a missed day with no freeze shows 0 until the next practice", () => {
+    expect(checkStreak({ ...base, streakDays: 9, streakFreezes: 0, lastDay: "2026-11-15" }).streakDays).toBe(0);
+  });
+  it("a missed day spends a freeze and keeps the streak alive for today", () => {
+    const r = checkStreak({ ...base, streakDays: 9, streakFreezes: 2, lastDay: "2026-11-15" });
+    expect(r).toMatchObject({ streakDays: 9, streakFreezes: 1, lastDay: "2026-11-18", freezeUsed: true });
+    // practicing today then continues it
+    expect(rollStreak({ ...r, yesterdayStamp: base.yesterdayStamp, todayDay: base.todayDay }).streakDays).toBe(10);
+  });
+  it("a first practice after a broken streak starts at 1", () => {
+    const r = checkStreak({ ...base, streakDays: 9, streakFreezes: 0, lastDay: "2026-11-15" });
+    expect(rollStreak({ ...r, yesterdayStamp: base.yesterdayStamp, todayDay: base.todayDay }).streakDays).toBe(1);
   });
 });

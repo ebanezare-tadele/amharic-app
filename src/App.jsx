@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import "./App.css";
 import { getSavedSyncCode, syncNow, mergeProgress } from "./lib/progressSync.js";
 import { officialKeyFromFilename } from "./audio.js";
-import { applyTodayPatch, emptyToday, rollStreak } from "./lib/gamification.js";
+import { applyTodayPatch, emptyToday, rollStreak, checkStreak } from "./lib/gamification.js";
 import { FAMS, UNITS, BASE_BATCHES, SWEEPS, ORDERS } from "./content.js";
 import { key, DAY, INTERVALS, isDue, loadState, saveState, flushSave, todayStamp, emptyState, setSaveFailureNotifier } from "./state.js";
 import { loadAudIndex, clearClipCache } from "./lib/clipStorage.js";
@@ -14,6 +14,8 @@ import { Reader } from "./components/Reader.jsx";
 import { WordBuild, Speed } from "./components/Drills.jsx";
 import { Trace } from "./components/Practice.jsx";
 import { Home, Spotlight } from "./components/Home.jsx";
+import { Onboarding } from "./components/Onboarding.jsx";
+import { setDailyReminder } from "./lib/reminders.js";
 
 /* ============================================================
    THE FIDEL (ፊደል)
@@ -25,6 +27,19 @@ import { Home, Spotlight } from "./components/Home.jsx";
    effects, and the tab-level layout that wires them together.
    ============================================================ */
 
+// Stamps in todayStamp()'s own format (month counted from 0).
+function yesterdayStamp() {
+  const y = new Date(Date.now() - DAY);
+  return `${y.getFullYear()}-${y.getMonth()}-${y.getDate()}`;
+}
+
+// A finished lesson, review or practice game makes today a streak day.
+function practicedToday(s) {
+  const t = todayStamp();
+  const r = rollStreak({ streakDays: s.streakDays, streakFreezes: s.streakFreezes, lastDay: s.lastDay, yesterdayStamp: yesterdayStamp(), todayDay: t });
+  return { streakDays: r.streakDays, streakFreezes: r.streakFreezes, lastDay: t };
+}
+
 export default function AmharicFidel() {
   const [state, setState] = useState(null);
   const [tab, setTab] = useState("learn");
@@ -35,6 +50,7 @@ export default function AmharicFidel() {
   const [lesson, setLesson] = useState(null);
   const [saveFailed, setSaveFailed] = useState(false);
   const [showTour, setShowTour] = useState(false);
+  const [showOnboarding, setShowOnboarding] = useState(false);
   const introChecked = useRef(false);
 
   useEffect(() => {
@@ -50,7 +66,9 @@ export default function AmharicFidel() {
   useEffect(() => {
     if (state && !introChecked.current) {
       introChecked.current = true;
-      if (!state.seenIntro.includes("app-tour")) setShowTour(true);
+      // The 3-tap setup comes first, once; the tour follows it.
+      if (!state.seenIntro.includes("onboarding")) setShowOnboarding(true);
+      else if (!state.seenIntro.includes("app-tour")) setShowTour(true);
     }
   }, [state]);
 
@@ -79,10 +97,11 @@ export default function AmharicFidel() {
       const t = todayStamp();
       const y = new Date(Date.now() - DAY);
       const ys = `${y.getFullYear()}-${y.getMonth()}-${y.getDate()}`;
-      const rolled = rollStreak({ streakDays: s.streakDays, streakFreezes: s.streakFreezes, lastDay: s.lastDay, yesterdayStamp: ys, todayDay: t });
-      s.streakDays = rolled.streakDays;
-      s.streakFreezes = rolled.streakFreezes;
-      s.lastDay = t;
+      // Opening the app no longer counts as a streak day; see checkStreak.
+      const checked = checkStreak({ streakDays: s.streakDays, streakFreezes: s.streakFreezes, lastDay: s.lastDay, yesterdayStamp: ys, todayDay: t });
+      s.streakDays = checked.streakDays;
+      s.streakFreezes = checked.streakFreezes;
+      s.lastDay = checked.lastDay;
       s.today = applyTodayPatch(s.today, t, {}).today;
       s.basesDone = s.basesDone || [];
       s.sweepsDone = s.sweepsDone || [];
@@ -227,7 +246,7 @@ export default function AmharicFidel() {
 
   const addXp = (n) => setState((s) => {
     const { today, bonusXp } = bumpToday(s, { xp: n });
-    return { ...s, xp: s.xp + n + bonusXp, today };
+    return { ...s, ...practicedToday(s), xp: s.xp + n + bonusXp, today };
   });
   const audio = {
     have: haveAudio,
@@ -238,7 +257,7 @@ export default function AmharicFidel() {
   const resetAll = () => {
     // resetAt tells sync this is a deliberate fresh start, so merging with
     // another linked device doesn't bring the old progress back.
-    const fresh = { ...emptyState(), resetAt: Date.now(), startDate: Date.now(), lastDay: todayStamp(), streakDays: 1, today: emptyToday(todayStamp()) };
+    const fresh = { ...emptyState(), resetAt: Date.now(), startDate: Date.now(), lastDay: null, streakDays: 0, today: emptyToday(todayStamp()) };
     lastSig.current = "";
     setState(fresh);
     saveState({ ...fresh, track }, true);
@@ -255,7 +274,7 @@ export default function AmharicFidel() {
       setState((s) => {
         const correct = results.filter((r) => r.ok).length;
         const { today, bonusXp } = bumpToday(s, { xp, lessonsDone: 1, correct });
-        const n = { ...s, xp: s.xp + xp + bonusXp, today };
+        const n = { ...s, ...practicedToday(s), xp: s.xp + xp + bonusXp, today };
         if (lesson.kind === "base" && !n.basesDone.includes(lesson.id)) n.basesDone = [...n.basesDone, lesson.id];
         if (lesson.kind === "sweep" && !n.sweepsDone.includes(lesson.id)) n.sweepsDone = [...n.sweepsDone, lesson.id];
         if (lesson.kind === "unit" && !n.unitsDone.includes(lesson.id)) n.unitsDone = [...n.unitsDone, lesson.id];
@@ -345,6 +364,11 @@ export default function AmharicFidel() {
             xp={state.xp}
             streakDays={state.streakDays}
             onReset={resetAll}
+            reminderTime={state.reminderTime}
+            onReminder={(t) => {
+              setState((s) => ({ ...s, reminderTime: t }));
+              setDailyReminder(t).catch(() => {});
+            }}
           />
         )}
         {tab === "words" && (
@@ -413,6 +437,29 @@ export default function AmharicFidel() {
           )
         )}
       </div>
+
+      {showOnboarding && (
+        <Onboarding
+          track={track}
+          onDone={({ learner, track: t, reminderTime }) => {
+            setTrack(t);
+            setState((s) => ({
+              ...s,
+              learner,
+              reminderTime,
+              seenIntro: s.seenIntro.includes("onboarding") ? s.seenIntro : [...s.seenIntro, "onboarding"],
+            }));
+            setShowOnboarding(false);
+            setDailyReminder(reminderTime).catch(() => {});
+            if (!state.seenIntro.includes("app-tour")) setShowTour(true);
+          }}
+          onSkip={() => {
+            // Skipping setup skips the tour too; the ? button still opens it.
+            setState((s) => ({ ...s, seenIntro: [...new Set([...s.seenIntro, "onboarding", "app-tour"])] }));
+            setShowOnboarding(false);
+          }}
+        />
+      )}
 
       {showTour && (
         <Spotlight

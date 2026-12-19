@@ -6,6 +6,7 @@ import { spellInFidel } from "../lib/transliterate.js";
 import { WordEntry } from "./Drills.jsx";
 import { SyncPanel, ComparePanel } from "./Sync.jsx";
 import { SectionHeader } from "./SectionHeader.jsx";
+import { isApp } from "../lib/reminders.js";
 
 const ANCHOR_COUNT = FAMS.filter((f) => ANCHORS[f.id] && ANCHORS[f.id][0]).length;
 
@@ -43,7 +44,7 @@ function numeralNote(value) {
 // so the tab opens short, with numerals/punctuation/sync/compare/reset
 // (all short and either reference or functional) left open since
 // collapsing those wouldn't save meaningful room.
-export function More({ cards, audio, level, xp, streakDays, onReset }) {
+export function More({ cards, audio, level, xp, streakDays, onReset, reminderTime, onReminder }) {
   const [confirmReset, setConfirmReset] = useState(false);
   const [open, setOpen] = useState({ history: false, quirks: false, anchors: false, phrases: false });
   const toggle = (id) => setOpen((s) => ({ ...s, [id]: !s[id] }));
@@ -52,6 +53,24 @@ export function More({ cards, audio, level, xp, streakDays, onReset }) {
   const spelled = nameInput.trim() ? spellInFidel(nameInput) : [];
   return (
     <div className="wrap" style={{ paddingTop: 18, paddingBottom: 30 }}>
+      {isApp() && onReminder && (
+        <>
+          <div className="eyebrow" style={{ marginBottom: 8 }}>Daily reminder</div>
+          <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+            {[["08:00", "8 a.m."], ["12:30", "12:30 p.m."], ["19:00", "7 p.m."], [null, "Off"]].map(([t, label]) => (
+              <button
+                key={label}
+                className="speaker"
+                onClick={() => onReminder(t)}
+                style={reminderTime === t ? { borderColor: "var(--rubric)", color: "var(--bone)" } : undefined}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <div className="rule" />
+        </>
+      )}
       <div className="eyebrow" style={{ marginBottom: 8 }}>Ge'ez numerals</div>
       <p className="note" style={{ marginBottom: 10, fontSize: 11.5 }}>
         Still used on clock faces, church calendars, and chapter headings. Everyday writing uses 1 2 3.

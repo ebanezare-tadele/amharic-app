@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { registerSW } from 'virtual:pwa-register'
+import { Capacitor } from '@capacitor/core'
 import './lib/windowStorage.js'
 // Imported here, before anything else, so its beforeinstallprompt
 // listener is registered as early as possible — see the comment atop
@@ -30,26 +31,30 @@ import App from './App.jsx'
 // far slower than "every time you open a PWA you use every day or two."
 // registration.update() on every foreground forces that check to happen
 // on each actual app open instead of waiting on that clock.
-registerSW({
-  immediate: true,
-  onRegisteredSW(_url, registration) {
-    if (!registration) return
-    const check = () => registration.update().catch(() => {})
-    // A cold start -- the common case for a home-screen PWA, since the OS
-    // kills backgrounded web-app processes far more readily than it kills
-    // a browser tab -- never fires visibilitychange or focus: the page is
-    // born already visible and focused, so there's no "change"/"gained
-    // focus" transition for either listener below to catch. Without this,
-    // most real opens of the installed app skipped the explicit check
-    // entirely and fell back to the browser's own much slower internal
-    // timing -- exactly the gap this whole mechanism exists to close.
-    check()
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') check()
-    })
-    window.addEventListener('focus', check)
-  },
-})
+// The App Store build ships every file inside the app, and iOS apps
+// can't run a service worker, so only the website registers one.
+if (!Capacitor.isNativePlatform()) {
+  registerSW({
+    immediate: true,
+    onRegisteredSW(_url, registration) {
+      if (!registration) return
+      const check = () => registration.update().catch(() => {})
+      // A cold start -- the common case for a home-screen PWA, since the OS
+      // kills backgrounded web-app processes far more readily than it kills
+      // a browser tab -- never fires visibilitychange or focus: the page is
+      // born already visible and focused, so there's no "change"/"gained
+      // focus" transition for either listener below to catch. Without this,
+      // most real opens of the installed app skipped the explicit check
+      // entirely and fell back to the browser's own much slower internal
+      // timing -- exactly the gap this whole mechanism exists to close.
+      check()
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') check()
+      })
+      window.addEventListener('focus', check)
+    },
+  })
+}
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

@@ -348,7 +348,7 @@ const BADGES = [
   { id: "full", glyph: "238", label: "Full fidel", hint: `Every letter, every vowel — all ${ALL.length}, both tracks converge here.`, need: (c) => c.known.size >= ALL.length },
   { id: "lvl5", glyph: "5", label: "Level 5", hint: "Reach level 5 — 1,000 XP from drills, review, words, writing, or the speed round.", need: (c) => c.level >= 5 },
   { id: "mastered", glyph: "10", label: "Ten mastered", hint: "Ten letters at full brightness on the chart (level 5 or higher).", need: (c) => c.masteredCount >= 10 },
-  { id: "streak", glyph: "7", label: "Week streak", hint: "Open the app seven days running.", need: (c) => c.state.streakDays >= 7 },
+  { id: "streak", glyph: "7", label: "Week streak", hint: "Practice seven days running.", need: (c) => c.state.streakDays >= 7 },
   { id: "speed", glyph: "15", label: "Quick draw", hint: "Score 15 or higher in the speed round.", need: (c) => c.state.bestSpeed >= 15 },
   { id: "voice", glyph: "●", label: "Family voice", hint: "Record your first letter — yours, or a relative's.", need: (c) => c.audioCount >= 1 },
   { id: "numerals", glyph: "፻", label: "Numerals", hint: "Finish both numeral stages — one through a hundred.", need: (c) => c.allNumerals },
@@ -518,8 +518,8 @@ export function Home({ state, dueCount, level, known, onStart, onReview, onSpeed
 
       <Callout id="cb-stats" seenIntro={seenIntro} onSeen={onSeen}>
         Level is just total XP in disguise — 250 XP per level, earned across lessons, review, word
-        building, tracing, and the speed round. The streak counts by calendar day, from opening the
-        app — it's on the honor system, not tied to actually finishing anything. Every 7-day milestone
+        building, tracing, and the speed round. The streak counts each calendar day you finish a lesson,
+        a review or a practice game. Just opening the app doesn't count. Every 7-day milestone
         banks a freeze (up to {MAX_FREEZES}): miss a day with one saved and the streak survives anyway.
       </Callout>
 

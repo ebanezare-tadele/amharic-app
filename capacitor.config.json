@@ -1,0 +1,14 @@
+{
+  "appId": "com.ebanezaretadele.fidel",
+  "appName": "ፊደል Fidel",
+  "webDir": "dist",
+  "ios": {
+    "contentInset": "always",
+    "backgroundColor": "#10162A"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#CE452C"
+    }
+  }
+}
